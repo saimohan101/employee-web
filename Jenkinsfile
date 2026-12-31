@@ -2,7 +2,7 @@ pipeline {
   agent { label 'docker' }
   options { disableConcurrentBuilds(); skipDefaultCheckout(); timeout(time: 30, unit: 'MINUTES') }
   parameters { choice(name: 'DEPLOY_TARGET', choices: ['ci','tomcat','ecr','ecs','kubernetes'], description: 'Choose one target') }
-  environment { AWS_DEFAULT_REGION = 'ap-south-1' }
+  environment { AWS_DEFAULT_REGION = 'ap-southeast-2' }
   stages {
     stage('Checkout and package') {
       steps {
